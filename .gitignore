@@ -1,0 +1,35 @@
+# ICDS — data, models, and build artifacts are never committed
+data/
+*.db
+*.sqlite3
+faiss.index
+faiss_id_map.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# HuggingFace / model caches (auto-downloaded, never committed)
+.cache/
+*.safetensors
+
+# spaCy model (downloaded in setup step)
+en_core_web_sm/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

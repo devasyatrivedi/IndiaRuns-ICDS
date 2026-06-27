@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block extra_style %}
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  th {
+    text-align: left;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid #2d3748;
+    color: #a0aec0;
+    font-weight: 600;
+  }
+  td {
+    padding: 0.75rem 0.75rem;
+    border-bottom: 1px solid #1e2535;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    background: #2d3748;
+    border-radius: 3px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.75rem;
+    color: #a0aec0;
+    margin: 0.1rem;
+  }
+{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="font-size:1.125rem; margin-bottom:1.25rem; color:#f7fafc;">
+    Shortlisted Candidates ({{ candidates|length }})
+  </h2>
+  {% if candidates %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Experience</th>
+        <th>Company</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for c in candidates %}
+      <tr>
+        <td style="color:#718096">{{ loop.index }}</td>
+        <td style="font-weight:600">{{ c.name }}</td>
+        <td style="color:#a0aec0">{{ c.current_title }}</td>
+        <td style="color:#a0aec0">{{ c.years_of_experience }}y</td>
+        <td style="color:#718096">{{ c.current_company }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#718096; padding:0.5rem 0;">
+    No candidates shortlisted yet. Run a search and click <em>+ Shortlist</em>.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+# ICDS — Intelligent Candidate Discovery System
+# Python 3.10+ (developed/tested on 3.13). All versions pinned with ==.
+# Heavy ML wheels (torch/faiss/transformers) pinned to versions with cp313 wheels.
+
+# ---- Data ----
+pandas==2.2.3
+numpy==2.1.3
+
+# ---- NLP / AI core ----
+spacy==3.8.7
+sentence-transformers==3.3.1
+transformers==4.46.3
+torch==2.6.0
+faiss-cpu==1.9.0.post1
+tqdm==4.67.1
+
+# ---- Data validation ----
+pydantic==2.13.4
+
+# ---- Database (SQLAlchemy ORM only — no raw SQL) ----
+SQLAlchemy==2.0.39
+
+# ---- Web (FastAPI + Jinja2, no JS build) ----
+fastapi==0.138.0
+uvicorn==0.49.0
+jinja2==3.1.6
+python-multipart==0.0.20
+
+# ---- Testing ----
+pytest==8.3.4
+httpx==0.28.1
+
+# ---- Dataset download ----
+requests==2.32.3
+gdown==6.1.0

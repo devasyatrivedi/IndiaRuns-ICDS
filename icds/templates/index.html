@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block extra_style %}
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    background: #0f1117;
+    border: 1px solid #2d3748;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    padding: 0.875rem 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: #4299e1; }
+  button[type="submit"] {
+    margin-top: 1rem;
+    background: #3182ce;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button[type="submit"]:hover { background: #2b6cb0; }
+  label { display: block; font-size: 0.875rem; color: #a0aec0; margin-bottom: 0.5rem; }
+{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="font-size:1.125rem; margin-bottom:1rem; color:#f7fafc;">Paste a Job Description</h2>
+  <form method="post" action="/search">
+    <label for="jd">Job description</label>
+    <textarea id="jd" name="jd_text" placeholder="Describe the role, required skills, and experience level..."></textarea>
+    <button type="submit">Find Candidates</button>
+  </form>
+</div>
+{% endblock %}
