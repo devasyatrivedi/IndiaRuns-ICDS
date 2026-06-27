@@ -1,0 +1,32 @@
+Senior Data Scientist
+
+We are hiring a Senior Data Scientist to lead the design, training, and
+productionization of machine learning models that power our recommendation and
+search systems. You will own problems end to end — from framing the business
+question, to building datasets, to shipping models that serve live traffic.
+
+Responsibilities
+- Design, train, and evaluate predictive and ranking models on large-scale data.
+- Build and maintain feature pipelines and embedding-based retrieval systems.
+- Translate ambiguous product goals into measurable modeling objectives.
+- Run rigorous offline and online experiments (A/B tests) and interpret results.
+- Collaborate with engineers to deploy models as low-latency production services.
+- Mentor junior data scientists and raise the bar on analytical rigor.
+
+Required qualifications
+- 5+ years of hands-on experience building and shipping ML models in production.
+- Strong programming skills in Python and the scientific stack (NumPy, Pandas,
+  scikit-learn).
+- Deep learning experience with PyTorch or TensorFlow.
+- Solid grounding in statistics, experimentation, and causal inference.
+- Experience with NLP, embeddings, semantic search, or recommender systems.
+- Comfort with SQL and large-scale data processing (Spark, BigQuery, or similar).
+- Experience deploying models with Docker and cloud platforms (AWS/GCP/Azure).
+
+Nice to have
+- Experience with vector databases (FAISS, Milvus, Pinecone).
+- Familiarity with LLMs, transformers, and retrieval-augmented generation.
+- Track record of open-source contributions or published research.
+
+We value people who can balance scientific depth with pragmatic engineering and
+who care about real, measurable impact on the product and its users.

@@ -41,7 +41,7 @@ Everything runs locally. No API keys. No npm. No cloud dependency.
 | Data validation | Pydantic v2 |
 | Database | SQLite via SQLAlchemy ORM (PostgreSQL-compatible schema) |
 | Web UI | FastAPI + Jinja2 templates |
-| Tests | pytest (38 tests, TDD throughout) |
+| Tests | pytest (65 tests, TDD throughout) |
 
 ---
 
@@ -89,10 +89,62 @@ Open `http://localhost:8000` — paste a job description, hit Search, shortlist 
 
 ---
 
+## Ranked Output CSV
+
+Generate a submission-ready ranked candidate file from the command line:
+
+```bash
+# Basic — reads JD from file, writes top-10 to output/ranked_candidates.csv
+python run_pipeline.py --jd jd_input.txt
+
+# Custom shortlist size and output path
+python run_pipeline.py --jd jd_input.txt --top-n 20 --output output/shortlist.csv
+
+# Paste JD inline without a file
+python run_pipeline.py --jd-text "Senior Python engineer with 5 years ML experience"
+
+# Rename columns to match a specific submission format
+python run_pipeline.py --jd jd_input.txt \
+  --remap "candidate_name=Full Name,hybrid_score=Match Score"
+
+# Force re-download or re-index (skip cache)
+python run_pipeline.py --jd jd_input.txt --force-download --force-reindex
+```
+
+### Output columns
+
+| Column | Example |
+|---|---|
+| `rank` | `1` |
+| `candidate_id` | `CAND_042` |
+| `candidate_name` | `Priya Sharma` |
+| `current_title` | `Senior Data Scientist` |
+| `years_of_experience` | `6.5` |
+| `key_skills` | `Python; ML; SQL; TensorFlow; Pandas` |
+| `hybrid_score` | `83.4` |
+| `semantic_score_pct` | `87.0%` |
+| `llm_fit_score` | `8/10` |
+| `signal_score_pct` | `72.0%` |
+| `recommendation_tier` | `Highly Recommended` |
+| `reasoning` | `Semantic: 87% | LLM fit: 8/10 | Signals: 72%` |
+
+### Recommendation tiers
+
+| Score | Tier |
+|---|---|
+| ≥ 80 | Highly Recommended |
+| ≥ 60 | Recommended |
+| ≥ 40 | Consider |
+| < 40 | Not Recommended |
+
+Output is written to `output/` (gitignored). The `--remap` flag accepts comma-separated `KEY=VALUE` pairs and renames only the specified columns — all others stay unchanged.
+
+---
+
 ## Running Tests
 
 ```bash
-# All 38 tests
+# All 65 tests
 pytest tests/ -v
 
 # Individual sprints
@@ -102,6 +154,7 @@ pytest tests/test_ranking.py -v
 pytest tests/test_scoring.py -v
 pytest tests/test_api.py -v
 pytest tests/test_feedback.py -v
+pytest tests/test_output.py -v
 ```
 
 All tests run offline after the dataset is downloaded. ML models are mocked in tests — no GPU required.
@@ -116,11 +169,15 @@ icds/
 ├── embeddings/       # SentenceTransformer wrapper + FAISS index build/query
 ├── ranking/          # flan-t5-base LLM ranker + prompt templates
 ├── scoring/          # Hybrid scorer: blends all three signals into 0–100
+├── output/           # CSV exporter + ranked output writer
 ├── api/              # FastAPI app, route handlers, lifespan
 ├── feedback/         # Feedback storage + score penalty re-ranker
 └── templates/        # Jinja2 HTML (index, results, shortlist)
 tests/                # One test file per sprint
 data/                 # gitignored — raw CSV, FAISS index, processed files
+output/               # gitignored — ranked_candidates.csv lands here
+run_pipeline.py       # CLI entry point for end-to-end pipeline + CSV export
+jd_input.txt          # Sample job description for testing
 ```
 
 ---
