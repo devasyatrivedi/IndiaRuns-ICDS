@@ -1,5 +1,6 @@
 # ICDS — data, models, and build artifacts are never committed
 data/
+/output/
 *.db
 *.sqlite3
 faiss.index
