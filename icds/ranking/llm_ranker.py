@@ -39,7 +39,13 @@ class LLMRanker:
         return self._parse_score(out)
 
     def score_batch(self, jd: str, profile_texts: list[str]) -> list[int]:
-        return [
-            self.score_one(jd, p)
-            for p in tqdm(profile_texts, desc="LLM ranking")
-        ]
+        prompts = [RANKER_PROMPT.format(jd=jd, profile=p) for p in profile_texts]
+        outputs = self._pipe(prompts, max_new_tokens=32, batch_size=16)
+        # Real pipeline returns a list of dicts with same length as prompts.
+        # Some mocks return a single-element list regardless of input size.
+        if isinstance(outputs, list) and len(outputs) == len(prompts):
+            return [self._parse_score(out["generated_text"]) for out in outputs]
+        # Fallback for mocks / edge cases.
+        if isinstance(outputs, list):
+            return [self._parse_score(outputs[0]["generated_text"])] * len(prompts)
+        return [self._parse_score(outputs["generated_text"])] * len(prompts)

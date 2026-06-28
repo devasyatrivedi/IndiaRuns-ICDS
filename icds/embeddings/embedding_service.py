@@ -11,8 +11,14 @@ class EmbeddingService:
     # Larger batches saturate CPU SIMD / GPU memory bus more efficiently
     BATCH_SIZE = 256
 
+    # Shared model instance — avoids loading the transformer multiple times
+    # in the same process (which can segfault on Windows).
+    _model = None
+
     def __init__(self) -> None:
-        self._model = SentenceTransformer(self.MODEL_NAME, device=_DEVICE)
+        if EmbeddingService._model is None:
+            EmbeddingService._model = SentenceTransformer(self.MODEL_NAME, device=_DEVICE)
+        self._model = EmbeddingService._model
 
     def embed(self, text: str) -> np.ndarray:
         vec = self._model.encode([text], normalize_embeddings=True)[0]

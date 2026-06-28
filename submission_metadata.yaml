@@ -1,0 +1,50 @@
+team_name: "icds-hackathon"
+
+primary_contact:
+  name: "ICDS Participant"
+  email: "participant@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "ICDS Participant"
+    email: "participant@example.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/example/icds"
+
+sandbox_link: "https://huggingface.co/spaces/example/icds-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local CPU"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.12"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architectural discussion and code review.
+
+methodology_summary: |
+  Two-phase ranker. Phase 1: FAISS semantic search (all-MiniLM-L6-v2)
+  over 100K candidates returns top 500. Phase 2: flan-t5-base LLM
+  re-ranks top 200 with chain-of-thought prompting. Hybrid scorer blends
+  cosine (0.35), LLM fit (0.35), and rule-based feature score (0.30)
+  covering skill match, experience, availability, and platform trust signals.
+  Honeypot detector filters impossible profiles before LLM ranking.
+  Runtime ~3–4 min on CPU.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
